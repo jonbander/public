@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="السوق الشامل — منصة جامعة تجمع إعلانات البيع والشراء من كل أسواق سوريا في مكان واحد: سوق سوريا، السوق السوري، أسواق، السوق المفتوح، كراكيب، دلال سوريا، وقنوات تيليغرام العامة." />
+  <title>السوق الشامل — كل أسواق سوريا في مكان واحد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    // منع وميض الثيم: تطبيق الوضع المحفوظ قبل تحميل الأنماط
+    (function () {
+      try {
+        var t = localStorage.getItem('souq-theme');
+        if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* الثيم الافتراضي */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- ======= الشريط العلوي ======= -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" id="brandHome">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7.5 5.6 4.8A2 2 0 0 1 7.3 4h9.4a2 2 0 0 1 1.7 1.2L20 7.5"/>
+            <path d="M4 7.5h16v1a3 3 0 0 1-3 3 3.2 3.2 0 0 1-3-2.6A3.2 3.2 0 0 1 12 11.5a3.2 3.2 0 0 1-3-2.6A3.2 3.2 0 0 1 6 11.5a3 3 0 0 1-2-3z"/>
+            <path d="M5 12.8V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.2"/>
+            <path d="M9 16h6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">السوق الشامل</span>
+          <span class="brand-tag">كل أسواق سوريا في مكان واحد</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button id="favToggle" class="icon-btn" type="button" title="المفضلة (محفوظة على هذا الجهاز)" aria-label="المفضلة">
+          <svg class="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.5-9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.5 4.9c-2 4.4-9.5 9-9.5 9z"/></svg>
+          <span id="favCount" class="fav-count hidden">0</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل الثيم">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.2A8.3 8.3 0 0 1 9.8 3.6a8.3 8.3 0 1 0 10.6 10.6z"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- شريط مصغّر يظهر عند النزول لأسفل: بحث سريع + العودة للفلاتر -->
+    <div class="minibar" id="minibar">
+      <div class="container minibar-inner">
+        <svg class="mini-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="qMini" type="search" class="mini-search" placeholder="ابحث بسرعة…" aria-label="بحث سريع" />
+        <button id="miniFilters" class="mini-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          الفلاتر
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= البطل ======= -->
+  <section class="hero" id="hero">
+    <div class="hero-blob b1" aria-hidden="true"></div>
+    <div class="hero-blob b2" aria-hidden="true"></div>
+    <div class="hero-blob b3" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <span class="hero-kicker">منصة واحدة بدل كل التطبيقات</span>
+      <h1 class="hero-title">كل أسواق سوريا… <span class="grad">في سوق واحد</span></h1>
+      <p class="hero-sub">نجمع إعلانات البيع والشراء من أبرز المنصات السورية تلقائياً كل ساعتين — ابحث مرة واحدة واعثر على كل شيء، مع فلترة ذكية حسب السعر والفئة والمدينة.</p>
+      <div class="hero-stats" id="stats"></div>
+    </div>
+  </section>
+
+  <main class="container" id="main">
+    <!-- ======= أدوات البحث والفلترة ======= -->
+    <section class="toolbar card" id="toolbar">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input id="q" type="search" class="search-input" placeholder="ابحث عن أي شيء… (آيفون، شقة، سيارة…)" autocomplete="off" />
+          <button id="qClear" class="q-clear hidden" type="button" aria-label="مسح البحث">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <kbd class="kbd-hint" title="اضغط / للانتقال السريع للبحث">/</kbd>
+        </div>
+        <select id="sort" class="select" aria-label="الترتيب">
+          <option value="collected">الأحدث المُجمّعة</option>
+          <option value="newest_posted">الأحدث نشراً</option>
+          <option value="price_asc">السعر: من الأرخص</option>
+          <option value="price_desc">السعر: من الأغلى</option>
+        </select>
+      </div>
+      <div class="filters-row">
+        <div class="chip-group" id="sourceChips"></div>
+        <select id="category" class="select" aria-label="الفئة"><option value="all">كل الفئات</option></select>
+        <select id="city" class="select" aria-label="المدينة"><option value="all">كل المدن</option></select>
+        <select id="currency" class="select" aria-label="العملة">
+          <option value="all">كل العملات</option>
+          <option value="USD">دولار $</option>
+          <option value="SYP">ليرة سورية ل.س</option>
+          <option value="TRY">ليرة تركية</option>
+        </select>
+        <div class="price-range">
+          <input id="min" type="number" class="input num" placeholder="من" min="0" aria-label="أقل سعر" />
+          <span class="range-sep">—</span>
+          <input id="max" type="number" class="input num" placeholder="إلى" min="0" aria-label="أعلى سعر" />
+        </div>
+        <button id="reset" class="btn ghost" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          مسح الفلاتر
+        </button>
+      </div>
+    </section>
+
+    <!-- ======= التنقل السريع بين الفئات ======= -->
+    <nav class="cat-nav" id="catNav" aria-label="الفئات السريعة"></nav>
+
+    <!-- ======= شريط النتائج ======= -->
+    <div class="results-bar">
+      <div id="resultsInfo" class="muted"></div>
+      <div class="view-toggle" id="viewToggle" role="group" aria-label="نمط العرض">
+        <button id="viewGrid" class="vt-btn active" type="button" title="عرض شبكي" aria-label="عرض شبكي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button id="viewList" class="vt-btn" type="button" title="عرض قائمة" aria-label="عرض قائمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/></svg>
+        </button>
+        <span class="vt-thumb" id="vtThumb" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+
+    <div id="empty" class="empty hidden">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/><path d="M8.5 11h5" /></svg>
+      <h3>لا توجد نتائج مطابقة</h3>
+      <p>جرّب تعديل الفلاتر أو البحث بكلمة أعمّ</p>
+    </div>
+
+    <nav id="pagination" class="pagination" aria-label="تصفح الصفحات"></nav>
+  </main>
+
+  <!-- ======= التذييل ======= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h4>السوق الشامل</h4>
+        <p>منصة جامعة تجمع إعلانات البيع والشراء من كل أسواق سوريا في قاعدة بيانات واحدة، مع فلترة ذكية حسب الفئة والسعر والمدينة.</p>
+      </div>
+      <div class="footer-col">
+        <h4>المصادر المدعومة</h4>
+        <ul id="footerSources"></ul>
+      </div>
+      <div class="footer-col">
+        <h4>كيف يعمل؟</h4>
+        <p>نظام آلي يجمع الإعلانات، يحدّث الأسعار، يخفي ما بِيع من العرض — وكل ذلك يتحدث تلقائياً بلا تدخل يدوي.</p>
+      </div>
+    </div>
+    <div class="container footer-note">الأسعار والمعلومات كما وردت في مصادرها الأصلية — راجع الإعلان الأصلي قبل أي صفقة.</div>
+  </footer>
+
+  <!-- ======= نافذة التفاصيل ======= -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-body" id="modalBody" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <button id="backToTop" class="back-to-top hidden" type="button" title="العودة للأعلى" aria-label="العودة للأعلى">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 14 7-7 7 7"/></svg>
+  </button>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="firebase-config.js?v=1"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
